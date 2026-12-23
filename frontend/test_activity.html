@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>CodeSense Activity Test</title>
+</head>
+<body>
+    <h1>Activity Tracker Test</h1>
+
+    <button onclick="startTracking()">Start Session</button>
+    <button onclick="stopTracking()">Stop Session</button>
+    <button onclick="showActivity()">Show Activity</button>
+
+    <pre id="result">Waiting...</pre>
+
+    <script>
+        async function startTracking() {
+            const response = await fetch("http://127.0.0.1:5000/start-session", {
+                method: "POST",
+                headers: {"Content-Type": "application/json"},
+                body: JSON.stringify({language: "Python"})
+            });
+
+            document.getElementById("result").textContent =
+                JSON.stringify(await response.json(), null, 2);
+        }
+
+        async function stopTracking() {
+            const response = await fetch("http://127.0.0.1:5000/stop-session", {
+                method: "POST"
+            });
+
+            document.getElementById("result").textContent =
+                JSON.stringify(await response.json(), null, 2);
+        }
+
+        async function showActivity() {
+            const response = await fetch("http://127.0.0.1:5000/activity");
+
+            document.getElementById("result").textContent =
+                JSON.stringify(await response.json(), null, 2);
+        }
+    </script>
+</body>
+</html>

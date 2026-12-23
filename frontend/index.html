@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CodeSense | Smart Code Analytics</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header>
+        <h1>CodeSense</h1>
+        <p>Live Code Detection & Developer Activity Tracking</p>
+    </header>
+
+   <main>
+    <section class="dashboard">
+        <h2>Developer Activity Dashboard</h2>
+
+        <div class="stats-container">
+            <div class="stat-card">
+                <h3>Total Coding Time</h3>
+                <p id="totalTime">0 min</p>
+            </div>
+
+            <div class="stat-card">
+                <h3>Total Sessions</h3>
+                <p id="totalSessions">0</p>
+            </div>
+        </div>
+        
+        <div class="chart-section">
+    <h3>Programming Language Distribution</h3>
+    <canvas id="languageChart"></canvas>
+</div>
+
+        <h3 class="history-title">Recent Coding Sessions</h3>
+
+        <table>
+            <thead>
+                <tr>
+                    <th>Language</th>
+                    <th>Start Time</th>
+                    <th>Duration</th>
+                </tr>
+            </thead>
+            <tbody id="sessionHistory">
+                <tr>
+                    <td colspan="3">No sessions yet</td>
+                </tr>
+            </tbody>
+        </table>
+    </section>
+
+    <section class="editor-section">
+    <h2>Live Code Analyzer</h2>
+
+    <label>Select Programming Language:</label>
+
+    <select id="languageSelect">
+        <option value="py">Python</option>
+        <option value="js">JavaScript</option>
+        <option value="java">Java</option>
+        <option value="cpp">C++</option>
+        <option value="c">C</option>
+        <option value="cs">C#</option>
+        <option value="php">PHP</option>
+        <option value="go">Go</option>
+        <option value="rs">Rust</option>
+        <option value="ts">TypeScript</option>
+        <option value="sql">SQL</option>
+        <option value="html">HTML</option>
+        <option value="css">CSS</option>
+    </select>
+
+    <textarea id="codeInput"
+        placeholder="Write or paste your code here..."></textarea>
+
+    <button id="analyzeBtn">Analyze Code</button>
+    <button id="runBtn">▶ Run Code</button>
+
+<div class="output-section">
+    <h3>Program Output</h3>
+    <pre id="codeOutput">Your program output will appear here...</pre>
+</div>
+
+    <div class="tracking-controls">
+    <button id="startTracking">Start Coding Session</button>
+    <button id="stopTracking">Stop Coding Session</button>
+</div>
+
+<p id="trackingStatus">Tracking not started</p>
+
+</section>
+
+    <section class="results-section">
+        <h2>Detection Results</h2>
+
+        <div class="result-card">
+            <h3>Programming Language</h3>
+            <p id="language">Waiting for analysis...</p>
+        </div>
+
+        <div class="result-card">
+            <h3>Detected Libraries</h3>
+            <p id="libraries">Waiting for analysis...</p>
+        </div>
+
+        <div class="result-card">
+            <h3>Analysis Status</h3>
+            <p id="status">Not Started</p>
+        </div>
+    </section>
+</main>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script src="script.js"></script>
+</body>
+</html>
